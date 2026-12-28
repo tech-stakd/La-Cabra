@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-linen: #F6F3EC;
+  --color-stone: #EDE8DE;
+  --color-stone-deep: #DFD8CA;
+  --color-espresso: #1A1816;
+  --color-umber: #5E584F;
+  --color-taupe: #888075;
+  --color-cardamom: #8D5B34;
+  --color-cardamom-dark: #704523;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-canvas: #F6F3EC;
+    --bg-surface: #EDE8DE;
+    --ink-primary: #1A1816;
+    --ink-muted: #5E584F;
+    --accent-copper: #8D5B34;
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #8D5B34;
+    color: #F6F3EC;
+  }
+}
+
+/* Tabular numerals for hours, prices, weights, and coordinates */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined nav link hover underline without pill capsules */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F6F3EC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C7BEB0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8D5B34;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

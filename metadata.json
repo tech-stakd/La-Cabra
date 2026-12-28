@@ -1,0 +1,6 @@
+{
+  "name": "La Cabra — East Village",
+  "description": "An immersive 3D editorial showcase for La Cabra East Village, a Danish specialty coffee roaster and bakery at 152 2nd Avenue, New York.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
